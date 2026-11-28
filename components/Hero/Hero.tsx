@@ -126,7 +126,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
       {/* 3. Превью работ */}
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
@@ -145,7 +144,7 @@ export default function HomePage() {
                 width={600}
                 height={400}
                 className={styles.projectImage}
-                loading={index === 0 ? 'eager' : 'lazy'}
+                loading={index <= 1 ? 'eager' : 'lazy'}
               />
               <div className={styles.projectBody}>
                 <span className={styles.projectTag}>{project.tag}</span>
@@ -157,7 +156,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
       {/* 4. Отзывы клиентов */}
       <section className={styles.section}>
         <div className={styles.sectionHeader}>

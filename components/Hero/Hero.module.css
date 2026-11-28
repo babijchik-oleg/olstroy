@@ -206,6 +206,7 @@
   height: 220px;
   object-fit: cover;
   background-color: #e5e7eb;
+  display: block;
 }
 
 .projectBody {
