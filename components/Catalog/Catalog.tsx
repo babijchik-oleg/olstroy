@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import Image from 'next/image';
 // Импортируем наш массив из папки data (значок @/ указывает на корень проекта)
 import { allWorks, type WorkItem } from '@/data/works';
@@ -12,6 +12,7 @@ export default function CatalogPage() {
   const [zoom, setZoom] = useState<number>(1);
   const [offset, setOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [dragging, setDragging] = useState<{ startX: number; startY: number } | null>(null);
+  const didDragRef = useRef(false);
 
   const resetZoom = () => {
     setZoom(1);
@@ -50,6 +51,10 @@ export default function CatalogPage() {
   };
 
   const toggleZoom = () => {
+    if (didDragRef.current) {
+      didDragRef.current = false;
+      return;
+    }
     if (zoom > 1) {
       resetZoom();
     } else {
@@ -58,6 +63,7 @@ export default function CatalogPage() {
   };
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (zoom <= 1) return;
+    didDragRef.current = false;
     e.currentTarget.setPointerCapture(e.pointerId);
     setDragging({
       startX: e.clientX - offset.x,
@@ -67,6 +73,11 @@ export default function CatalogPage() {
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
     if (!dragging || zoom <= 1) return;
+    const dx = e.clientX - dragging.startX;
+    const dy = e.clientY - dragging.startY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+      didDragRef.current = true;
+    }
     setOffset({
       x: e.clientX - dragging.startX,
       y: e.clientY - dragging.startY,
@@ -84,7 +95,7 @@ export default function CatalogPage() {
       <h1 className={styles.title}>Моите проекти</h1>
       {/* Сетка 3 на 3 */}
       <div className={styles.grid}>
-        {currentWorks.map((work) => (
+        {currentWorks.map((work, index) => (
           <div key={work.id} className={styles.card}>
             <div
               className={styles.imageWrapper}
@@ -104,6 +115,7 @@ export default function CatalogPage() {
                 fill
                 className={styles.image}
                 sizes="(max-width: 768px) 100vw, 33vw"
+                loading={index < 4 ? 'eager' : 'lazy'}
               />
             </div>
 
