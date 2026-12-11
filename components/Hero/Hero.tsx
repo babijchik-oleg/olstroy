@@ -157,7 +157,7 @@ export default function HomePage() {
         </div>
       </section>
       {/* 4. Отзывы клиентов */}
-      <section className={styles.section}>
+      {/* <section className={styles.section}>
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle}>Отзиви от клиенти</h2>
         </div>
@@ -178,7 +178,7 @@ export default function HomePage() {
             </article>
           ))}
         </div>
-      </section>
+      </section> */}
     </main>
   );
 }
